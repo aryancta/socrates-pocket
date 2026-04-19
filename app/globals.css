@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #fbf8ee;
+  --bg-muted: #f3edd2;
+  --fg: #1b190e;
+  --fg-muted: #5e5832;
+  --accent: #7b3f00;
+  --accent-soft: rgba(123, 63, 0, 0.1);
+  --border: rgba(43, 39, 22, 0.16);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(123, 63, 0, 0.08), transparent 40%),
+    radial-gradient(circle at 92% 88%, rgba(22, 163, 74, 0.07), transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(43, 39, 22, 0.025) 0px,
+      rgba(43, 39, 22, 0.025) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-ink-200/70 bg-parchment-50/80 shadow-sm backdrop-blur;
+  }
+  .panel-elevated {
+    @apply rounded-2xl border border-ink-200/70 bg-white/85 shadow-md backdrop-blur;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-2 text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-socratic/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-socratic text-white hover:bg-socratic-dark shadow;
+  }
+  .btn-secondary {
+    @apply btn border-ink-200 bg-white/70 text-ink-700 hover:bg-white;
+  }
+  .btn-ghost {
+    @apply btn text-ink-600 hover:bg-ink-100/60;
+  }
+  .btn-danger {
+    @apply btn bg-mastery-red text-white hover:bg-red-700 shadow;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-white/70 px-2.5 py-0.5 text-xs font-medium text-ink-700;
+  }
+  .input {
+    @apply w-full rounded-xl border border-ink-200 bg-white/80 px-3 py-2 text-sm text-ink-800 placeholder:text-ink-400 focus:border-socratic focus:outline-none focus:ring-2 focus:ring-socratic/30;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-ink-500;
+  }
+  .heading-display {
+    @apply font-display text-ink-800;
+  }
+}
+
+.scrollbar-quiet::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-quiet::-webkit-scrollbar-thumb {
+  background: rgba(43, 39, 22, 0.18);
+  border-radius: 8px;
+}
+.scrollbar-quiet::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bubble-tutor {
+  background: linear-gradient(180deg, #fffaf0 0%, #fbf2dc 100%);
+  border: 1px solid rgba(123, 63, 0, 0.15);
+}
+.bubble-student {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+  border: 1px solid rgba(43, 39, 22, 0.12);
+}
