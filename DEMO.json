@@ -1,0 +1,36 @@
+{
+  "video_script": [
+    {"goto": "/", "wait_ms": 2500, "caption": "Landing — the AI tutor that refuses to give you the answer"},
+    {"scroll": 500, "wait_ms": 1200, "caption": "Why we refuse to answer"},
+    {"click": "a:has-text('Get started')", "wait_ms": 2200, "caption": "Open the Socratic tutor"},
+    {"hover": ".bubble-tutor", "wait_ms": 1200, "caption": "Tutor opens with a probing question, not a lecture"},
+    {"fill": "textarea", "value": "The truck moves slower because it has more weight pushing it down.", "wait_ms": 800},
+    {"click": "button:has-text('Send')", "wait_ms": 3500, "caption": "Tutor zeroes in on the misconception"},
+    {"fill": "textarea", "value": "Oh — I meant mass. Same force, more mass means less acceleration.", "wait_ms": 800},
+    {"click": "button:has-text('Send')", "wait_ms": 3200, "caption": "Mastery map turns from red to green in real time"},
+    {"click": "button:has-text('Just Tell Me')", "wait_ms": 1200, "caption": "Just Tell Me button — the wow moment"},
+    {"click": "button:has-text('Take the hit')", "wait_ms": 2500, "caption": "Mastery score visibly drops"},
+    {"goto": "/mastery", "wait_ms": 2500, "caption": "Cross-session Concept Mastery Map"},
+    {"goto": "/teacher", "wait_ms": 2500, "caption": "Teacher dashboard — class-wide weakness heatmap"},
+    {"goto": "/review", "wait_ms": 2200, "caption": "Spaced-repetition micro-reviews"}
+  ],
+  "screenshot_shots": [
+    {"path": "/", "description": "Hero landing — refusal-to-answer, with seeded mastery preview", "wait_ms": 2500},
+    {"path": "/tutor", "description": "Socratic tutoring workspace with seeded Newton's Second Law dialogue and live mastery map", "wait_ms": 2500},
+    {"path": "/mastery", "description": "Cross-session Concept Mastery Map with weakest/strongest panels", "wait_ms": 2000},
+    {"path": "/review", "description": "Spaced-repetition deck with cards due now", "wait_ms": 1800},
+    {"path": "/teacher", "description": "Teacher dashboard with class weakness heatmap and per-student snapshots", "wait_ms": 2200},
+    {"path": "/settings", "description": "Settings — bring-your-own-Gemini-key panel", "wait_ms": 1500}
+  ],
+  "submission": {
+    "inspiration": "We watched friends in Class 12 use ChatGPT to 'study' and realised they'd stopped reasoning entirely — they were copy-pasting their way to lower retention than before AI existed. Then we read the 2025 Kestin RCT and the Baillifard paper showing that pedagogically-designed AI tutors with mastery models actually outperform classrooms — and we knew the gap was a tutor that *refuses* to answer.",
+    "what_it_does": "Socrates Pocket lets a student snap a photo of any textbook page and immediately puts them in a Socratic dialogue with Gemini 2.5. The AI never gives the answer first — it asks calibrated probing questions, identifies the exact sub-concept that's fuzzy, and only confirms once the student has reconstructed the idea themselves. A live Concept Mastery Map turns red → amber → green as understanding forms, weak nodes auto-enqueue into a spaced-repetition deck, and teachers can seed a tutor link that gives every student in their class a personalised Socratic tutor in their voice.",
+    "how_we_built_it": "Next.js 14 App Router + TypeScript + Tailwind for a polished mobile-first UI. Gemini 2.5 Flash via the official SDK handles both multimodal OCR (one call reads diagrams, equations, and Hindi text) and the Socratic engine. The system prompt forces the model to emit a structured <signal> JSON envelope alongside its reply, which the client reduces into the live mastery map — no second LLM call needed. We persist sessions, mastery, and reviews entirely in localStorage so judges can open the deployed link with zero setup. A hand-written rule-based mock engine ships as a graceful fallback so the demo never breaks on a rate limit.",
+    "challenges": "Getting the model to actually *refuse* to answer — by default Gemini will dump the solution at the first 'I don't know'. We battle-tested a system prompt with explicit hard rules, scaffolding-question patterns, and a Just-Tell-Me-only escape hatch. The second hard problem was the live mastery map: we wanted it to update in real time without a second API round-trip, so we designed the dual-envelope (<reply> + <signal>) output format and a small client-side reducer that merges deltas into a per-concept store.",
+    "accomplishments": "An anti-answer Socratic engine that genuinely behaves Socratically across our test transcripts. A live mastery map that updates in real time from a single Gemini call. A teacher dashboard with class-wide weakness heatmaps that solves the literal 'one teacher, forty students' problem central to under-resourced Indian classrooms. Zero-setup deployment — judges open the link and the seeded demo session is immediately interactive.",
+    "what_we_learned": "Pedagogy is the product. The technical 'wow' here is unremarkable — it's a chat UI calling an LLM. The actual moat is the system prompt, the mastery-signal format, and the gamified mastery cost on the Just-Tell-Me button. Also: shipping a graceful mock fallback for free-tier rate limits is non-negotiable for a hackathon demo.",
+    "whats_next": "1) Native Hindi/Tamil/Bengali voice mode for low-literacy students; 2) Cloud-synced mastery maps across devices via Supabase; 3) Teacher analytics — distinguish 'whole-class confusion' from 'individual struggle'; 4) Curriculum packs for CBSE / NCERT / JEE / NEET so teachers don't even need to seed a topic; 5) An 'explain-it-back' video mode where students record themselves teaching and the AI scores their explanation.",
+    "built_with": ["next.js-14", "typescript", "tailwindcss", "google-gemini-2.5-flash", "google-generative-ai-sdk", "react-18", "lucide-react", "web-speech-api", "docker"],
+    "category_hint": "AI for Education"
+  }
+}
